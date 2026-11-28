@@ -32,6 +32,13 @@ FILE *ouvrir_csv(const char *nom_fichier){
     return fichier;
 }
 
+//fonction qui va afficher erreur avec le numéro de la ligne responsable (dans le tableau) de l'erreur.
+
+void erreur_ligne (int numero, const char *message){
+        fprintf(stderr, "Erreur : ligne de données num° %d : %s\n" numero, message);
+        exit(1);
+}
+
 int lire_ligne(FILE* fichier, LigneCsv *ligne){
     char texte[200];
     int lus;
@@ -49,7 +56,35 @@ int lire_ligne(FILE* fichier, LigneCsv *ligne){
                  &ligne->place, &ligne->type_usager, &ligne->gravite,
                  &ligne->genre, &ligne->annee_naissance, &ligne->trajet); //lis dans la variable texte qui contient la ligne qui vient juste d'être lus.
 
-    
+  
+    // on vérifie que les valeurs sont cohérente pour la solidité du code. 
+    if (ligne->annee < 1 || ligne->annee > 9999) {
+        erreur_ligne(ligne->numero, "année invalide");
+    }
+    if (ligne->id_accident < 0 || ligne->id_accident > 99999999) {
+        erreur_ligne(ligne->numero, "collision_id invalide (8 chiffres au maximum)");
+    }
+    if (ligne->type_usager < 1 || ligne->type_usager > 3) {
+        erreur_ligne(ligne->numero, "user_type invalide (1, 2 ou 3 attendu)");
+    }
+    if (ligne->gravite < 1 || ligne->gravite > 4) {
+        erreur_ligne(ligne->numero, "severity invalide (1 à 4 attendu)");
+    }
+    if (ligne->trajet < -1 || ligne->trajet > 100) {
+        erreur_ligne(ligne->numero, "purpose invalide");
+    }
+
+    //tout genre autre que 1 ou 2 devient 3 = non renseigné 
+    if (ligne->genre != 1 && ligne->genre != 2) {
+        ligne->genre = 3;
+    }
+
+    ligne->age = ligne->annee - ligne->annee_naissance;
+    if (ligne->age < 0 || ligne->age > 150) {
+        erreur_ligne(ligne->numero, "âge incohérent (année de naissance invalide)");
+    }
+    return 1;
+}
 
 
 
