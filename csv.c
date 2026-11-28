@@ -1,21 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-//rappel !! une ligne = une victime.
-typedef struct {
-    int numero;
-    int annee;
-    int id_accident;
-    int place;
-    int type_usager;
-    int gravite;
-    int genre;
-    int anne_naissance;
-    int trajet;
-    int age;
-} LigneCsv;
-
-//
 FILE *ouvrir_csv(const char *nom_fichier){
     
     FILE *fichier = fopen(nomfichier, "r");
