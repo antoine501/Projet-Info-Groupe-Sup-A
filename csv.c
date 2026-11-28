@@ -55,8 +55,9 @@ int lire_ligne(FILE* fichier, LigneCsv *ligne){
                  &ligne->annee, &ligne->id_accident, ligne->id_vehicule,
                  &ligne->place, &ligne->type_usager, &ligne->gravite,
                  &ligne->genre, &ligne->annee_naissance, &ligne->trajet); //lis dans la variable texte qui contient la ligne qui vient juste d'être lus.
-
-  
+    if(lus != 9){
+        erreur_ligne(ligne->numero, "ligne mal formée (9 champs séparés par des ';' attendus");
+    }
     // on vérifie que les valeurs sont cohérente pour la solidité du code. 
     if (ligne->annee < 1 || ligne->annee > 9999) {
         erreur_ligne(ligne->numero, "année invalide");
