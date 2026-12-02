@@ -87,7 +87,20 @@ void charger_annees(const char *nom_fichier, Annee annees[]) {// Charge les donn
 }
 
 
+void compter_accidents(Annee *annee){
 
+    if (annee->nb_ids > 0) {                                  //au moins un identifiant pour cette année
+        trier_rapide(annee->ids, 0, annee->nb_ids - 1);       // Trie les identifiants par ordre croissant pour regrouper les doublons
+        annee->nb_accidents = 1;                            // Initialise à 1 car on sait qu'il y en a deja un 
+        for (int i = 1; i < annee->nb_ids; i++) { 
+            if (annee->ids[i] != annee->ids[i - 1]) {        // Vérifie si l'id courant est différent du précédent
+                annee->nb_accidents++;
+            }
+        }
+    }
+    free(annee->ids);   // on n'a plus besoin des identifiants 
+    annee->ids = NULL;
+}
 
 
 
