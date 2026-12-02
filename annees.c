@@ -114,7 +114,7 @@ char *nom_gravite(int gravite){
 void afficher_annee(const Annee *annee, int numero_annee){
 
     printf("\n===== Année %d =====\n", numero_annee);
-    printf("Nombre d'accidents : %u\n", annee->nb_accidents);
+    printf("Nombre d'accidents : %d\n", annee->nb_accidents);
     printf("Victimes selon la gravité :\n");
     for (int g = 1; g <= 4; g++) {     // parcourt les 4 niveaux de gravité                               
         printf("  %s : %u\n", nom_gravite(g), annee->gravites[g - 1]);
