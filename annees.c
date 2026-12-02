@@ -4,6 +4,7 @@
 #define PREMIERE_ANNEE 2005
 
 #define NB_ANNEE 20
+
 typedef struct{
 int gravite [4];
 int nb_accidents;
@@ -122,6 +123,30 @@ void afficher_annee(const Annee *annee, int numero_annee){
 }
 
 
+void lancer_mode_annees(const char *nom_fichier)
+{
+    Annee annees[NB_ANNEES];
+    int choix;
+
+    initialiser_annees(annees);
+    charger_annees(nom_fichier, annees);
+    for (int i = 0; i < NB_ANNEES; i++) {
+        compter_accidents(&annees[i]);
+    }
+
+    printf("Données chargées. Statistiques disponibles de 2005 à 2024.\n");
+    while (1) {
+        choix = demander_entier("Année à consulter (2005 à 2024, 0 pour quitter) : ", 0, 2024);
+        if (choix == 0) {
+            break;
+        }
+        if (choix < PREMIERE_ANNEE) {
+            printf("Il n'y a pas de données avant 2005.\n");
+        } else {
+            afficher_annee(&annees[choix - PREMIERE_ANNEE], choix);
+        }
+    }
+}
 
 
 
@@ -131,7 +156,6 @@ void afficher_annee(const Annee *annee, int numero_annee){
 
 
 
-
-
+ 
 
 
