@@ -14,7 +14,7 @@ int capacite;      // taille du tableau alloué
 }Annee;
 
 void initialiser_annees(Annee annees[]){
-  for (int i = 0; i < NB_ANNEE;i++){
+  for (int i = 0; i < NB_ANNEES;i++){
     for(int j= 0; j< 4 ; g++){
     annees[i].gravite[g]=0;
     }
