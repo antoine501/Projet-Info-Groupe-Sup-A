@@ -15,10 +15,10 @@ int capacite;      // taille du tableau alloué
 
 void initialiser_annees(Annee annees[]){
   for (int i = 0; i < NB_ANNEES;i++){
-    for(int j= 0; j< 4 ; g++){
+    for(int j= 0; j< 4 ; j++){
     annees[i].gravite[j]=0;
     }
-    annees[i].nb_gravite=0;
+    annees[i].nb_accidents=0;
     annees[i].ids=NULL;
     annees[i].nb_ids=0;
     annees[i].capacite=0;
@@ -28,7 +28,7 @@ void initialiser_annees(Annee annees[]){
 
 void ajouter_id(Annee *annee,int id){
   if (annee->nb_ids == annee->capacite){
-    if (annee->capacite = 0){
+    if (annee->capacite == 0){
     annee->capacite = 100;
   }
     else{
@@ -36,6 +36,11 @@ void ajouter_id(Annee *annee,int id){
 
     }
 annee->ids = realloc(annee->ids,annee->capacite * sizeof(int));
+if (annee->ids == NULL) {
+    fprintf(stderr, "Erreur allocation mémoire\n");
+    free(annee->ids);
+    exit(1);
+}
 
 }
 annee->ids[annee->nb_ids]= id;    //
@@ -60,7 +65,7 @@ while(i<=j){
   if (i<=j){
   tmp=tableau[i];
   tableau[i]=tableau[j];
-tableau[i]= tmp;
+tableau[j]= tmp;
   i++;
   j--;
   }
@@ -91,7 +96,7 @@ void charger_annees(const char *nom_fichier, Annee annees[]) {// Charge les donn
 void compter_accidents(Annee *annee){
 
     if (annee->nb_ids > 0) {                                  //au moins un identifiant pour cette année
-        trier_rapide(annee->ids, 0, annee->nb_ids - 1);       // Trie les identifiants par ordre croissant pour regrouper les doublons
+        tri_rapide(annee->ids, 0, annee->nb_ids - 1);       // Trie les identifiants par ordre croissant pour regrouper les doublons
         annee->nb_accidents = 1;                            // Initialise à 1 car on sait qu'il y en a deja un 
         for (int i = 1; i < annee->nb_ids; i++) { 
             if (annee->ids[i] != annee->ids[i - 1]) {        // Vérifie si l'id courant est différent du précédent
@@ -117,7 +122,7 @@ void afficher_annee(const Annee *annee, int numero_annee){
     printf("Nombre d'accidents : %d\n", annee->nb_accidents);
     printf("Victimes selon la gravité :\n");
     for (int g = 1; g <= 4; g++) {     // parcourt les 4 niveaux de gravité                               
-        printf("  %s : %u\n", nom_gravite(g), annee->gravites[g - 1]);
+        printf("  %s : %u\n", nom_gravite(g), annee->gravite[g - 1]);
     }
     printf("\n");
 }
