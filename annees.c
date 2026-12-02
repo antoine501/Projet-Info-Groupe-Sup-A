@@ -49,7 +49,7 @@ void tri_rapide(int tableau[],int debut,int fin)){
 int pivot=tableau[(debut +fin)/2];
 int i =debut;
 int j =fin ;
-int temp;
+int tmp;
 while(i<=j){
   while(tableau[i]<pivot){
   i++;
