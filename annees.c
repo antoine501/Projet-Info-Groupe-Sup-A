@@ -102,6 +102,36 @@ void compter_accidents(Annee *annee){
     annee->ids = NULL;
 }
 
+char *nom_gravite(int gravite){
+    if (gravite == 1) return "Indemne";
+    if (gravite == 2) return "Tué";
+    if (gravite == 3) return "Blessé grave";
+    return "Blessé léger";
+}
+
+
+void afficher_annee(const Annee *annee, int numero_annee){
+
+    printf("\n===== Année %d =====\n", numero_annee);
+    printf("Nombre d'accidents : %u\n", annee->nb_accidents);
+    printf("Victimes selon la gravité :\n");
+    for (int g = 1; g <= 4; g++) {     // parcourt les 4 niveaux de gravité                               
+        printf("  %s : %u\n", nom_gravite(g), annee->gravites[g - 1]);
+    }
+    printf("\n");
+}
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
