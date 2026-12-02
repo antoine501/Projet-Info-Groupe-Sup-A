@@ -2,7 +2,7 @@
 #include <stdlib.h>
 
 #define PREMIERE_ANNEE 2005
-#define DERNIERE_ANNEE 2024
+
 #define NB_ANNEE 20
 typedef struct{
 int gravite [4];
