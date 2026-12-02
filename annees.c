@@ -81,7 +81,7 @@ void charger_annees(const char *nom_fichier, Annee annees[]) {// Charge les donn
             fprintf(stderr,"une année du fichier n'est pas comprise entre 2005 et 2024");
             exit(1);
         }
-        annees[indice].gravites[ligne.gravite - 1]++;      //ajoute 1 victime pour cette année et avec cette gravité
+        annees[indice].gravite[ligne.gravite - 1]++;      //ajoute 1 victime pour cette année et avec cette gravité
         ajouter_id(&annees[indice], ligne.id_accident);    // Ajoute l'id d'accident dans le tableau dynamique de l'année
     }
     fclose(fichier);
