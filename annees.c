@@ -35,12 +35,15 @@ void ajouter_id(Annee *annee,int id){
   annee->capacite =annee->capacite *2;
 
     }
-annee->ids = realloc(annee->ids,annee->capacite * sizeof(int));
-if (annee->ids == NULL) {
+int *tmp = realloc(annee->ids, annee->capacite * sizeof(int));
+
+if (tmp == NULL) {
     fprintf(stderr, "Erreur allocation mémoire\n");
     free(annee->ids);
     exit(1);
 }
+
+annee->ids = tmp;
 
 }
 annee->ids[annee->nb_ids]= id;    //
@@ -84,6 +87,7 @@ void charger_annees(const char *nom_fichier, Annee annees[]) {// Charge les donn
         indice = ligne.annee - PREMIERE_ANNEE;    // Convertit l'année en indice de tableau
         if (indice < 0 || indice >= NB_ANNEES) {
             fprintf(stderr,"une année du fichier n'est pas comprise entre 2005 et 2024");
+              fclose(fichier);
             exit(1);
         }
         annees[indice].gravite[ligne.gravite - 1]++;      //ajoute 1 victime pour cette année et avec cette gravité
@@ -106,6 +110,8 @@ void compter_accidents(Annee *annee){
     }
     free(annee->ids);   // on n'a plus besoin des identifiants 
     annee->ids = NULL;
+  annee->nb_ids = 0;
+annee->capacite = 0;
 }
 
 char *nom_gravite(int gravite){
@@ -122,7 +128,7 @@ void afficher_annee(const Annee *annee, int numero_annee){
     printf("Nombre d'accidents : %d\n", annee->nb_accidents);
     printf("Victimes selon la gravité :\n");
     for (int g = 1; g <= 4; g++) {     // parcourt les 4 niveaux de gravité                               
-        printf("  %s : %u\n", nom_gravite(g), annee->gravite[g - 1]);
+        printf("  %s : %d\n", nom_gravite(g), annee->gravite[g - 1]);
     }
     printf("\n");
 }
