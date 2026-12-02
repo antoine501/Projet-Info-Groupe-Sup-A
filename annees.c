@@ -62,7 +62,7 @@ while(i<=j){
   tableau[i]=tableau[j];
 tableau[i]= tmp;
   i++;
-  j++;
+  j--;
   }
 }
 tri_rapide(tableau,debut,j); //on fait le tri sur la partie gauche
