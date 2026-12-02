@@ -20,7 +20,7 @@ void initialiser_annees(Annee annees[]){
     }
     annees[i].nb_gravite=0;
     annees[i].ids=NULL;
-    annees[i].nb_ibs=0;
+    annees[i].nb_ids=0;
     annees[i].capacite=0;
 
   }
