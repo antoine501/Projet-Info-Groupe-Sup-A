@@ -3,7 +3,7 @@
 
 #define PREMIERE_ANNEE 2005
 
-#define NB_ANNEE 20
+#define NB_ANNEES 20
 
 typedef struct{
 int gravite [4];
