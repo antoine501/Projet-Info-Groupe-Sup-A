@@ -42,7 +42,7 @@ annee->ids[annee->nb_ids]= id;    //
 annee->nb_ids++;                   //permet de preparer annee->ids = id suivant
 }
 
-void tri_rapide(int tableau[],int debut,int fin)){
+void tri_rapide(int tableau[],int debut,int fin){
   if (debut>=fin){
   return;
   }
