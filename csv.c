@@ -3,7 +3,7 @@
 
 FILE *ouvrir_csv(const char *nom_fichier){
     
-    FILE *fichier = fopen(nomfichier, "r");
+    FILE *fichier = fopen(nom_fichier, "r");
     char entete[200];
 
     if(fichier == NULL){
@@ -20,7 +20,7 @@ FILE *ouvrir_csv(const char *nom_fichier){
 //fonction qui va afficher erreur avec le numéro de la ligne responsable (dans le tableau) de l'erreur.
 
 void erreur_ligne (int numero, const char *message){
-        fprintf(stderr, "Erreur : ligne de données num° %d : %s\n" numero, message);
+        fprintf(stderr, "Erreur : ligne de données num° %d : %s\n", numero, message);
         exit(1);
 }
 
