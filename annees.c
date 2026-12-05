@@ -135,7 +135,22 @@ void afficher_annee(const Annee *annee, int numero_annee){
     }
     printf("\n");
 }
+int demander_annee(char *question, int min, int max){
+    char texte[50];
+    int valeur;
 
+    while (1) {
+        printf("%s", question);
+         
+        if (fgets(texte, sizeof(texte), stdin) == NULL) { //NULL si rien à lire ou s'il y a eu une erreur de lecture
+            return min;
+        }
+        if (sscanf(texte, "%d", &valeur) == 1 && valeur >= min && valeur <= max) {
+            return valeur;
+        }
+        printf("Saisie invalide : tapez un nombre entre %d et %d.\n", min, max);
+    }
+}
 
 void lancer_mode_annees(const char *nom_fichier)
 {
@@ -150,7 +165,7 @@ void lancer_mode_annees(const char *nom_fichier)
 
     printf("Données chargées. Statistiques disponibles de 2005 à 2024.\n");
     while (1) {
-        choix = demander_entier("Année à consulter (2005 à 2024, 0 pour quitter) : ", 0, 2024);
+        choix = demander_annee("Année à consulter (2005 à 2024, 0 pour quitter) : ", 0, 2024);
         if (choix == 0) {
             break;
         }
