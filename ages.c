@@ -13,6 +13,40 @@ typedef struct ChainonAge {
     struct ChainonAge *suivant;   
 } ChainonAge; 
 
+typedef struct ChainonAge {
+    unsigned char age;            // Stocke l'âge (de 0 à 255) associé à ce chaînon
+    unsigned int effectifs[3][3]; // Tableau 3x3 des effectifs : ligne = type, colonne = genre
+    struct ChainonAge *suivant;   
+} ChainonAge; 
+
+static const char *nom_type_usager(int type){
+    if (type == 1) return "Conducteur";
+    if (type == 2) return "Passager";
+    return "Piéton";
+}
+
+static const char *nom_genre(int genre){
+    if (genre == 1) return "Homme";
+    if (genre == 2) return "Femme";
+    return "Non renseigné";
+}
+static int demander_entier(const char *question, int min, int max){
+    char texte[50];
+    int valeur;
+
+    while (1) {
+        printf("%s", question);
+        if (fgets(texte, sizeof(texte), stdin) == NULL) {
+            return min;
+        }
+        if (sscanf(texte, "%d", &valeur) == 1 && valeur >= min && valeur <= max) {
+            return valeur;
+        }
+        printf("Saisie invalide : tapez un nombre entre %d et %d.\n", min, max);
+    }
+}
+
+
 ChainonAge *chercher_age(ChainonAge *tete, int age){
     ChainonAge *courant = tete; 
 
