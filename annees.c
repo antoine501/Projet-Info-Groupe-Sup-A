@@ -117,7 +117,7 @@ void compter_accidents(Annee *annee){
 annee->capacite = 0;
 }
 
-char *nom_gravite(int gravite){
+static char *nom_gravite(int gravite){
     if (gravite == 1) return "Indemne";
     if (gravite == 2) return "Tué";
     if (gravite == 3) return "Blessé grave";
@@ -135,7 +135,7 @@ void afficher_annee(const Annee *annee, int numero_annee){
     }
     printf("\n");
 }
-int demander_annee(char *question, int min, int max){
+static int demander_annee(char *question, int min, int max){
     char texte[50];
     int valeur;
 
