@@ -3,7 +3,8 @@
 #include "ages.h"
 #include "csv.h"
 
-
+#define LARGEUR_BARRE 16          //la longueur maximale d'une barre de caractères #
+#define POURCENT_PAR_DIESE 0.25   //la valeur en pourcentage représentée par un seul caractère #
 
 
 typedef struct ChainonAge {
