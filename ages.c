@@ -148,3 +148,45 @@ void afficher_barre(double pourcentage){
         }
         }
     } 
+void afficher_pyramide(const ChainonAge *tete, int mode, int filtre_type, int filtre_genre){
+    const ChainonAge *chainon;
+    int total = 0; // Nombre total de personnes retenues après application des filtres
+    int effectif[3];
+    int somme_age;
+    int c;
+    for (chainon = tete; chainon != NULL; chainon = chainon->suivant) { // Premier passage : calcule le total global filtré
+        for (c = 0; c < 3; c++) { // Parcourt les 3 catégories affichées en colonnes
+            total += compter_categorie(chainon, mode, c, filtre_type, filtre_genre); // Ajoute l'effectif de la catégorie au total général
+        } 
+    } 
+    if (total == 0) {
+    printf("Aucune personne ne correspond à ces filtres.\n\n");
+    return;
+    } 
+
+    printf("\n%d personnes sélectionnées (un # = %f %% de ces personnes)\n", total, POURCENT_PAR_DIESE);
+    printf("Age  ");
+    for (c = 0; c<3; c++) { // affiche nom des des collone 
+        printf("| %-23s", mode == 1 ? nom_type_usager(c+1) : nom_genre(c+1)); // affiche le nom du type (mode 1) ou du genre (mode 2) 
+    } 
+    printf("\n"); 
+
+    for (chainon = tete; chainon != NULL; chainon = chainon->suivant) { // Second passage : affiche une ligne par âge présent
+        somme_age = 0; 
+        for (c = 0; c < 3; c++) { // Calcule les effectifs des 3 catégories pour cet âge
+            effectif[c] = compter_categorie(chainon, mode, c, filtre_type, filtre_genre);
+            somme_age += effectif[c]; 
+        } 
+        if (somme_age == 0) {
+            continue;
+        } 
+        printf("%3d  ", chainon->age); // Affiche l'âge sur 3 caractères
+        for (c = 0; c < 3; c++) { // Affiche le pourcentage et la barre pour chacune des 3 catégories
+            double pourcentage = 100.0 * effectif[c] / total; 
+            printf("| %5.2f%% ", pourcentage); // Affiche le pourcentage formaté sur 5 caractères avec 2 décimales
+            afficher_barre(pourcentage); 
+        } 
+        printf("\n"); 
+    } 
+    printf("\n"); 
+} 
