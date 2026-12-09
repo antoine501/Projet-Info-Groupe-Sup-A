@@ -2,11 +2,10 @@
 #include "crash.h"
 #include "avl.h"
 #include "csv.h"
-#include "outils.h"
  
 //OUTILS ========================================================================
 
-int demander_entier(const char *question, int min, int max){
+static int demander_entier(const char *question, int min, int max){
     char texte[50];
     int valeur;
 
@@ -23,7 +22,7 @@ int demander_entier(const char *question, int min, int max){
     }
 }
 
-const char *nom_type_usager(int type){
+static const char *nom_type_usager(int type){
     if (type == 1){
         return "Conducteur";
     }
@@ -35,7 +34,7 @@ const char *nom_type_usager(int type){
     }
 }
 
-const char *nom_genre(int genre){
+static const char *nom_genre(int genre){
     if (genre == 1){
         return "Homme";
     }
@@ -47,7 +46,7 @@ const char *nom_genre(int genre){
     }
 }
 
-const char *nom_gravite(int gravite){
+static const char *nom_gravite(int gravite){
     if (gravite == 1){
         return "Indemne";
     }
@@ -62,7 +61,7 @@ const char *nom_gravite(int gravite){
     }
 }
 
-const char *nom_trajet(int trajet)
+static const char *nom_trajet(int trajet)
 {
     if (trajet <= 0) return "Non renseigné";
     switch (trajet) {
