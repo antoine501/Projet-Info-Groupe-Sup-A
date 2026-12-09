@@ -84,3 +84,17 @@ void liberer_ages(ChainonAge *tete) {
         tete = suivant; // Avance sur le chaînon suivant mémorisé
     } 
 } 
+int compter_categorie(const ChainonAge *chainon, int mode, int categorie, int filtre_type, int filtre_genre){ 
+    int somme = 0;
+    
+    for (int t = 0;t < 3;t++) { // Parcourt les 3 types d'usagers
+        for (int g = 0;g < 3;g++) { // Parcourt les 3 genres
+            if (filtre_type != 0 && t != filtre_type - 1) continue; //Ignore cette case si un filtre type est actif et ne correspond pas
+            if (filtre_genre != 0 && g != filtre_genre - 1) continue; //Ignore cette case si un filtre genre est actif et ne correspond pas
+            if ((mode == 1 && t == categorie) || (mode == 2 && g == categorie)) { // Vérifie si la case appartient à la catégorie demandée
+                somme += chainon->effectifs[t][g]; 
+      } 
+      } 
+    } 
+    return somme; 
+} 
