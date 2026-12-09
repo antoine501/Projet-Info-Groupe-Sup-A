@@ -190,3 +190,23 @@ void afficher_pyramide(const ChainonAge *tete, int mode, int filtre_type, int fi
     } 
     printf("\n"); 
 } 
+void lancer_mode_ages(const char *nom_fichier) { 
+    ChainonAge *tete = charger_ages(nom_fichier); 
+    int mode; 
+    int filtre_type; 
+    int filtre_genre; 
+    
+    while (1) { 
+        printf("\n1 - Pyramide par type de personne\n"); 
+        printf("2 - Pyramide par genre\n"); 
+        printf("0 - Quitter\n"); 
+        mode = demander_entier("Votre choix : ", 0, 2); 
+        if (mode == 0) {
+            break; 
+        } 
+        filtre_type = demander_entier("Filtre type (0 = tous, 1 = conducteur, 2 = passager, 3 = piéton) : ", 0, 3); 
+        filtre_genre = demander_entier("Filtre genre (0 = tous, 1 = homme, 2 = femme) : ", 0, 2);
+        afficher_pyramide(tete, mode, filtre_type, filtre_genre); 
+    } 
+    liberer_ages(tete); 
+} 
