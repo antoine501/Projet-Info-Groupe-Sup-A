@@ -98,3 +98,18 @@ int compter_categorie(const ChainonAge *chainon, int mode, int categorie, int fi
     } 
     return somme; 
 } 
+void afficher_barre(double pourcentage){ 
+    int nb_diese = (pourcentage / POURCENT_PAR_DIESE); //(0,25 % par '#')
+
+    if (nb_diese > LARGEUR_BARRE) { // Plafonne le nombre de '#' à la largeur maximale autorisée
+        nb_diese = LARGEUR_BARRE; // Limite la barre à LARGEUR_BARRE caractères
+    }
+    for (int i = 0; i < LARGEUR_BARRE; i++) { // Affiche exactement LARGEUR_BARRE caractères pour garder l'alignement
+        if (i < nb_diese) {
+            printf("#");
+        } 
+       else {
+            printf(" ");
+        }
+        }
+    } 
