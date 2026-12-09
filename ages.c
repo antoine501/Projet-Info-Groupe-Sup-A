@@ -52,3 +52,35 @@ ChainonAge *inserer_age(ChainonAge *tete, int age) {
     courant->suivant = nouveau;
     return tete; 
 }
+
+
+
+hainonAge *charger_ages(const char *nom_fichier){ // Lit le CSV et construit la liste chaînée des effectifs par âge
+
+    FILE *fichier = ouvrir_csv(nom_fichier);
+    LigneCsv ligne;
+    ChainonAge *tete = NULL; 
+    ChainonAge *chainon; 
+
+    ligne.numero = 0; 
+    while (lire_ligne(fichier, &ligne)) { 
+        chainon = chercher_age(tete, ligne.age); // Cherche si un chaînon existe déjà pour cet âge
+        if (chainon == NULL) { // Si l'âge n'a encore jamais été rencontré
+            tete = inserer_age(tete, ligne.age); // Insère un nouveau chaînon trié pour cet âge et met à jour la tête
+            chainon = chercher_age(tete, ligne.age); // Récupère le pointeur vers le chaînon nouvellement inséré
+        } 
+        chainon->effectifs[ligne.type_usager - 1][ligne.genre - 1]++; 
+    } 
+    fclose(fichier); 
+    return tete; 
+} 
+
+void liberer_ages(ChainonAge *tete) { 
+    ChainonAge *suivant; // Sauvegarde suivant avant de libérer courant
+
+    while (tete != NULL) { 
+        suivant = tete->suivant; 
+        free(tete); 
+        tete = suivant; // Avance sur le chaînon suivant mémorisé
+    } 
+} 
