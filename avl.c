@@ -1,7 +1,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include "avl.h"
-#include "outils.h"
 
 long long calculer_cle(int annee, int id_accident)
 {
