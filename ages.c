@@ -172,7 +172,7 @@ void afficher_pyramide(const ChainonAge *tete, int mode, int filtre_type, int fi
             somme_age += effectif[c]; 
         } 
         if (somme_age == 0) {
-            continue;
+            continue; //ignorer l' âge
         } 
         printf("%3d  ", chainon->age); // Affiche l'âge sur 3 caractères
         for (c = 0; c < 3; c++) { // Affiche le pourcentage et la barre pour chacune des 3 catégories
