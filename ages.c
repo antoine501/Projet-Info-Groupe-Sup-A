@@ -13,12 +13,6 @@ typedef struct ChainonAge {
     struct ChainonAge *suivant;   
 } ChainonAge; 
 
-typedef struct ChainonAge {
-    unsigned char age;            // Stocke l'âge (de 0 à 255) associé à ce chaînon
-    unsigned int effectifs[3][3]; // Tableau 3x3 des effectifs : ligne = type, colonne = genre
-    struct ChainonAge *suivant;   
-} ChainonAge; 
-
 static const char *nom_type_usager(int type){
     if (type == 1) return "Conducteur";
     if (type == 2) return "Passager";
