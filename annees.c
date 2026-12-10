@@ -165,7 +165,7 @@ void lancer_mode_annees(const char *nom_fichier)
 
     printf("Données chargées. Statistiques disponibles de 2005 à 2024.\n");
     while (1) {
-        choix = demander_annee("Année à consulter (2005 à 2024, 0 pour quitter) : ", 0, 2024);
+        choix = demander_annee("Année à consulter (2005 à 2024, 0 pour quitter) : ", 2005, 2024);
         if (choix == 0) {
             break;
         }
