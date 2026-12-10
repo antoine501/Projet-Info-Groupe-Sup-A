@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include "csv.h"
 
 FILE *ouvrir_csv(const char *nom_fichier){
     
