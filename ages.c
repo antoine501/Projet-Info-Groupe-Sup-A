@@ -90,7 +90,7 @@ ChainonAge *inserer_age(ChainonAge *tete, int age) {
 
 
 
-hainonAge *charger_ages(const char *nom_fichier){ // Lit le CSV et construit la liste chaînée des effectifs par âge
+ChainonAge *charger_ages(const char *nom_fichier){ // Lit le CSV et construit la liste chaînée des effectifs par âge
 
     FILE *fichier = ouvrir_csv(nom_fichier);
     LigneCsv ligne;
