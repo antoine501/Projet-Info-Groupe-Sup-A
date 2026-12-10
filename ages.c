@@ -158,7 +158,7 @@ void afficher_pyramide(const ChainonAge *tete, int mode, int filtre_type, int fi
     return;
     } 
 
-    printf("\n%d personnes sélectionnées (un # = %f %% de ces personnes)\n", total, POURCENT_PAR_DIESE);
+    printf("\n%d personnes sélectionnées (un # = %.2f %% de ces personnes)\n", total, POURCENT_PAR_DIESE);
     printf("Age  ");
     for (c = 0; c<3; c++) { // affiche nom des des collone 
         printf("| %-23s", mode == 1 ? nom_type_usager(c+1) : nom_genre(c+1)); // affiche le nom du type (mode 1) ou du genre (mode 2) 
