@@ -19,6 +19,6 @@ CRASH_DATA	= récapitulatif d'un accident recherché par son année et son colli
 
 avec les 3 modes différents :
 
--./crashTech YEAR_DATA fichier.csv
--./crashTech AGE_DATA fichier.csv
--./crashTech CRASH_DATA fichier.csv
+- ./crashTech YEAR_DATA fichier.csv
+- ./crashTech AGE_DATA fichier.csv
+- ./crashTech CRASH_DATA fichier.csv
