@@ -3,7 +3,7 @@
 #include "ages.h"
 #include "csv.h"
 
-#define LARGEUR_BARRE 16          //la longueur maximale d'une barre de caractères #
+#define LARGEUR_BARRE 50          //la longueur maximale d'une barre de caractères #
 #define POURCENT_PAR_DIESE 0.25   //la valeur en pourcentage représentée par un seul caractère #
 
 
@@ -161,7 +161,7 @@ void afficher_pyramide(const ChainonAge *tete, int mode, int filtre_type, int fi
     printf("\n%d personnes sélectionnées (un # = %.2f %% de ces personnes)\n", total, POURCENT_PAR_DIESE);
     printf("Age  ");
     for (c = 0; c<3; c++) { // affiche nom des des collone 
-        printf("| %-23s", mode == 1 ? nom_type_usager(c+1) : nom_genre(c+1)); // affiche le nom du type (mode 1) ou du genre (mode 2) 
+        printf("| %-57s", mode == 1 ? nom_type_usager(c+1) : nom_genre(c+1)); // affiche le nom du type (mode 1) ou du genre (mode 2) 
     } 
     printf("\n"); 
 
