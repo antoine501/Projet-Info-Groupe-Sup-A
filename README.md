@@ -50,13 +50,13 @@ Saisir l'année de l'accident puis son collision_id (les zéros de tête sont fa
 
 **4 . Organisation du code**
 Fichiers /	Rôle
-- main.c	lecture des arguments et choix du mode
-- csv.c / csv.h	ouverture du fichier, lecture et vérification d'une ligne
-- annees.c/.h	mode YEAR_DATA (tableau statique de 20 années)
-- ages.c/.h	mode AGE_DATA (liste chaînée triée, un chaînon par âge)
-- avl.c/.h	AVL des accidents, listes de véhicules et de victimes
-- crash.c/.h	mode CRASH_DATA (chargement, recherche, affichage)
-- Makefile	compilation (make) et nettoyage (make clean)
+- main.c        :	     lecture des arguments et choix du mode
+- csv.c / csv.h	:ouverture du fichier, lecture et vérification d'une ligne
+- annees.c/.h	:mode YEAR_DATA (tableau statique de 20 années)
+- ages.c/.h	:mode AGE_DATA (liste chaînée triée, un chaînon par âge)
+- avl.c/.h	:AVL des accidents, listes de véhicules et de victimes
+- crash.c/.h	:mode CRASH_DATA (chargement, recherche, affichage)
+- Makefile	:compilation (make) et nettoyage (make clean)
 
 
 
