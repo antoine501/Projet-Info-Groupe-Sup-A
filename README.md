@@ -8,7 +8,7 @@ CRASH_DATA	= récapitulatif d'un accident recherché par son année et son colli
 
 
 
-==**1. Compilation :**==
+**1. Compilation :**
 
    make
 
