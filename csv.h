@@ -21,7 +21,7 @@ typedef struct {
 // Ouvre le fichier et saute la ligne d'en-tête. Arrête le programme en cas de problème.
 FILE *ouvrir_csv(const char *nom_fichier);
 
-// Lit la ligne suivante. Renvoie 1 si une ligne a été lue, 0 à la fin du fichier. Arrête le programme si la ligne est invalide.
+// Lit la ligne suivante. Renvoie 1 si une ligne a été lue, 0 à la fin du fichier.
 int lire_ligne(FILE *fichier, LigneCsv *ligne);
 
 #endif
